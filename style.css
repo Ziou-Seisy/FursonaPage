@@ -1,0 +1,231 @@
+/* 兽设设定表样式
+   版式参数都做成 CSS 变量，由 data.json 按章节下发，改数据即可调版式：
+   --card-min  卡片最小宽度      --gap       网格间距
+   --img-h     卡片图片高度      --h / --mw   三视图桌面高度 / 窄屏宽度
+   --chip-min  色块最小宽度      --note-min  说明栏最小宽度
+   本文件不含任何展示文案。 */
+
+:root{
+  --bg:#FBFAF7; --card:#FFFFFF; --ink:#2E2C33; --ink-2:#4A4658; --muted:#8A8592;
+  --line:#E2DCD4; --line-2:#EFEAE3; --accent:#5468A8; --accent-soft:#8E9BC4;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:Consolas,"SF Mono",Menlo,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; line-height:1.6; overflow-x:hidden;
+  background-image:
+    radial-gradient(120% 70% at 88% -10%, rgba(140,155,205,.16), rgba(140,155,205,0) 55%),
+    radial-gradient(90% 50% at -5% 103%, rgba(214,172,182,.12), rgba(214,172,182,0) 60%);
+  background-attachment:fixed;
+}
+
+/* ---------- 断行策略：默认不在任意字间断行，只有 <wbr> 处才允许换行 ----------
+   word-break:keep-all 抑制中日韩文字之间的自动断行机会，但由 <wbr> 生成的零宽断点依然有效；
+   也就是说：断点位置完全由数据决定。个别段落想恢复浏览器自动换行，给它加 class="allow-wrap"。 */
+body{word-break:keep-all; line-break:strict; overflow-wrap:normal}
+.allow-wrap{word-break:normal; overflow-wrap:break-word}
+
+/* ---------- 顶部吸顶导航 ---------- */
+.nav{
+  position:sticky; top:0; z-index:20;
+  backdrop-filter:blur(10px); background:rgba(251,250,247,.86);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:1120px; margin:0 auto; padding:10px clamp(16px,4vw,40px);
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.nav-title{display:flex; align-items:baseline; gap:10px}
+.nav-title span.t{font-family:var(--serif); font-weight:700; font-size:clamp(14px,1.6vw,17px); letter-spacing:2px}
+.nav-title span.s{font-size:11px; letter-spacing:1.6px; color:var(--muted); text-transform:uppercase}
+.nav-title span.s:empty{display:none}
+.nav-links{display:flex; gap:clamp(12px,2vw,26px); flex-wrap:wrap}
+.nav-links a{
+  font-size:13px; color:var(--ink-2); text-decoration:none; letter-spacing:.6px;
+  padding-bottom:2px; border-bottom:1px solid transparent; transition:color .2s,border-color .2s;
+}
+.nav-links a:hover,
+.nav-links a.active{color:var(--accent); border-bottom-color:var(--accent)}
+
+.wrap{max-width:1120px; margin:0 auto; padding:0 clamp(16px,4vw,40px)}
+
+/* ---------- 页头 ---------- */
+header{padding:clamp(36px,6vw,72px) 0 clamp(18px,3vw,28px); position:relative}
+header .eyebrow{
+  display:flex; align-items:center; gap:12px;
+  font-size:11px; letter-spacing:3px; color:var(--muted); text-transform:uppercase;
+}
+header .eyebrow:empty{display:none}
+header .eyebrow i{display:block; width:34px; height:1px; background:var(--accent-soft)}
+h1{
+  font-family:var(--serif); font-weight:700; line-height:1.08; margin-top:14px;
+  font-size:clamp(38px,8vw,86px); letter-spacing:clamp(2px,1vw,8px);
+}
+.subtitle{margin-top:12px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.subtitle span.cn{font-size:clamp(13px,1.8vw,16px); color:var(--ink-2); letter-spacing:1px}
+.subtitle span.en{font-size:clamp(10px,1.2vw,12px); color:var(--muted); letter-spacing:2px}
+.subtitle span.en:empty{display:none}
+.hero-line{height:2px; background:linear-gradient(90deg,var(--ink),rgba(46,44,51,0) 80%); margin-top:clamp(20px,3vw,30px)}
+
+/* ---------- 基础信息网格（4 / 3 / 2 列，由 JSON 的 info.columns 决定）---------- */
+.info{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--line); border:1px solid var(--line);
+  margin-top:clamp(20px,3vw,28px);
+}
+.info.cols-3{grid-template-columns:repeat(3,1fr)}
+.info.cols-2{grid-template-columns:repeat(2,1fr)}
+.info .cell{
+  background:var(--card); padding:clamp(12px,1.6vw,16px) clamp(12px,1.6vw,18px);
+  display:flex; flex-direction:column; gap:4px;
+}
+.info .cell span.k{font-size:10px; letter-spacing:1.6px; color:var(--muted)}
+.info .cell span.v{font-size:clamp(13px,1.5vw,15px); font-weight:700; letter-spacing:.4px; color:var(--ink)}
+.info .cell.em span.v{color:var(--accent); letter-spacing:2px}
+
+/* ---------- 章节外壳（编号 + 标题 + 提示 + 分隔线）---------- */
+section{padding-top:clamp(34px,5vw,60px); scroll-margin-top:64px}
+.sec-head{display:flex; align-items:center; gap:12px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+.sec-head span.no{font-size:11px; letter-spacing:1px; color:var(--muted); white-space:nowrap}
+.sec-head h2{font-family:var(--serif); font-size:clamp(17px,2.2vw,22px); font-weight:700; letter-spacing:2px}
+.sec-head i{flex:1; height:1px; background:transparent}
+.sec-head span.hint{font-size:11px; color:var(--muted); letter-spacing:.8px; white-space:nowrap}
+.sec-head span.hint:empty{display:none}
+
+/* ---------- 三视图行（每张图的高度与窄屏宽度由 --h / --mw 逐个下发）---------- */
+.figrow{
+  display:flex; align-items:flex-end; justify-content:center;
+  gap:var(--gap,clamp(8px,2vw,26px));
+  margin-top:clamp(18px,2.6vw,26px); padding:clamp(14px,2.4vw,26px) clamp(8px,1.4vw,18px) 0;
+  background:var(--card); border:1px solid var(--line);
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.fig{display:flex; flex-direction:column; align-items:center; flex:0 1 auto; min-width:0}
+.fig img{display:block; width:auto; max-width:100%; object-fit:contain; height:var(--h,300px)}
+.fig span.cap{
+  margin-top:10px; padding-bottom:clamp(10px,1.6vw,18px);
+  font-size:11px; letter-spacing:1.6px; color:var(--muted); white-space:nowrap;
+}
+.fig span.cap:empty{display:none}
+.fig span.cap b{color:var(--ink); font-weight:700; margin-right:6px}
+
+/* ---------- 演化标签卡（龙 / 狼 / 狐）---------- */
+.tags{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(var(--tag-min,180px),1fr));
+  gap:1px; background:var(--line); border:1px solid var(--line);
+  margin-top:var(--tags-mt,clamp(18px,2.6vw,26px));
+}
+.tags > div{background:var(--card); padding:clamp(14px,2vw,20px)}
+.tags span.tag{
+  display:inline-block; font-family:var(--serif); font-size:clamp(18px,2.4vw,26px);
+  letter-spacing:3px; color:var(--accent); line-height:1.2;
+}
+.tags span.d{display:block; margin-top:6px; font-size:clamp(12px,1.4vw,13px); color:var(--ink-2)}
+.tags span.d em{font-style:normal; color:var(--muted); font-size:11px; letter-spacing:1px; display:block; margin-top:2px}
+.tags span.d em:empty{display:none}
+
+/* ---------- 配色 ---------- */
+.pal-group{margin-top:clamp(18px,2.4vw,24px)}
+.pal-head{display:flex; align-items:baseline; gap:10px; margin-bottom:10px}
+.pal-head span.t{font-size:clamp(12px,1.4vw,13px); font-weight:700; letter-spacing:1.6px; color:var(--accent)}
+.pal-head span.n{font-size:11px; color:var(--muted); letter-spacing:.6px}
+.pal-head span.n:empty{display:none}
+.chips{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(var(--chip-min,clamp(74px,7vw,104px)),1fr));
+  gap:clamp(6px,1vw,10px);
+}
+.chip{display:flex; flex-direction:column}
+.chip span.color{display:block; height:var(--chip-h,clamp(38px,5vw,54px)); border:1px solid rgba(0,0,0,.06)}
+.chip span.n{font-size:clamp(10px,1.2vw,12px); margin-top:6px; color:var(--ink); letter-spacing:.3px}
+.chip span.h{font-family:var(--mono); font-size:clamp(9px,1vw,10px); color:var(--muted); letter-spacing:.6px}
+.chip span.h:empty{display:none}
+
+/* ---------- 卡片网格（细节特写）---------- */
+.grid{
+  display:grid; gap:var(--gap,clamp(10px,1.6vw,16px));
+  grid-template-columns:repeat(auto-fit,minmax(var(--card-min,200px),1fr));
+  margin-top:var(--grid-mt,clamp(18px,2.6vw,26px));
+}
+.card{
+  background:var(--card); border:1px solid var(--line); padding:clamp(10px,1.4vw,14px);
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+.card img{width:100%; height:var(--img-h,clamp(120px,16vw,190px)); object-fit:contain; display:block}
+.card .t{margin-top:8px; font-size:clamp(11px,1.3vw,13px); font-weight:700; letter-spacing:1px; color:var(--accent)}
+.card .d{margin-top:4px; font-size:clamp(10px,1.2vw,12px); color:var(--ink-2); line-height:1.5}
+.card.noimg{padding:clamp(14px,2vw,20px); align-items:flex-start; text-align:left}
+
+/* ---------- 说明栏 ---------- */
+.notes{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(var(--note-min,260px),1fr));
+  gap:clamp(20px,3.4vw,44px); margin-top:var(--notes-mt,clamp(20px,3vw,30px));
+}
+.note h3{
+  display:flex; align-items:baseline; gap:10px; padding-bottom:8px; border-bottom:1px solid var(--line);
+  font-family:var(--serif); font-size:clamp(14px,1.6vw,16px); letter-spacing:1.6px;
+}
+.note h3 span.en{font-family:var(--sans); font-size:10px; letter-spacing:1.4px; color:var(--muted); font-weight:400}
+.note h3 span.en:empty{display:none}
+.note ul{list-style:none; margin-top:12px}
+.note li{
+  position:relative; padding-left:16px; margin-bottom:10px;
+  font-size:clamp(12px,1.28vw,13.5px); color:var(--ink-2); line-height:1.72;
+}
+.note li:before{content:""; position:absolute; left:0; top:.72em; width:7px; height:1px; background:var(--accent-soft)}
+
+/* ---------- 纯文字块 ---------- */
+.blocks{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(var(--block-min,300px),1fr));
+  gap:clamp(18px,3vw,36px); margin-top:var(--blocks-mt,clamp(20px,3vw,30px));
+}
+.block h3{
+  font-family:var(--serif); font-size:clamp(14px,1.6vw,16px); letter-spacing:1.4px;
+  padding-bottom:8px; border-bottom:1px solid var(--line); margin-bottom:10px;
+}
+.block p{
+  font-size:clamp(12px,1.28vw,13.5px); color:var(--ink-2); line-height:1.8; margin-bottom:8px;
+}
+
+/* ---------- 页脚 ---------- */
+footer{
+  margin-top:clamp(50px,8vw,90px); border-top:1px solid var(--line);
+  padding:clamp(18px,2.4vw,24px) 0 clamp(30px,4vw,44px);
+}
+.foot{
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  font-size:11px; color:var(--muted); letter-spacing:.8px;
+}
+
+/* ---------- 空态：数据没取到就整页不显示，这里不写任何提示文字 ---------- */
+body.is-empty > nav,
+body.is-empty > header,
+body.is-empty > main,
+body.is-empty > footer{display:none}
+
+/* ---------- 响应式断点 ---------- */
+@media (max-width:899px){
+  .info, .info.cols-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .sec-head span.hint{display:none}
+}
+@media (max-width:680px){
+  .nav-in{flex-direction:column; align-items:flex-start; gap:4px}
+  .nav-links{font-size:12px; gap:14px; flex-wrap:wrap}
+  .subtitle span.en{display:none}
+  .figrow{flex-direction:column; align-items:center; gap:16px; background-size:22px 22px}
+  .fig img{height:auto; width:var(--mw,min(60vw,240px))}
+  .fig span.cap{padding-bottom:6px}
+  header .eyebrow{letter-spacing:2px}
+}
+@media (max-width:360px){
+  .info, .info.cols-3, .info.cols-2{grid-template-columns:1fr}
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}

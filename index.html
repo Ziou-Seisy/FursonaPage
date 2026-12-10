@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 标题留空，由 script.js 用 data.json 的 meta 拼出：name + titleSep + sheetTitle -->
+<title></title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部吸顶导航：左侧角色名 + 英文小字，右侧锚点链接，内容全部运行时注入 -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <div class="nav-title">
+      <span class="t" id="navName"></span>
+      <span class="s" id="navSub"></span>
+    </div>
+    <div class="nav-links" id="navLinks"></div>
+  </div>
+</nav>
+
+<!-- 页头：小标题行 / 角色名 / 中英副标题 / 基础信息网格 -->
+<header>
+  <div class="wrap">
+    <div class="eyebrow"><i></i><span id="eyebrow"></span></div>
+    <h1 id="charName"></h1>
+    <div class="subtitle">
+      <span class="cn" id="subtitleCn"></span>
+      <span class="en" id="subtitleEn"></span>
+    </div>
+    <div class="hero-line"></div>
+    <div class="info" id="infoGrid"></div>
+  </div>
+</header>
+
+<!-- 正文：所有章节都由 script.js 按 data.json 的 sections 动态生成，这里只留空容器 -->
+<main class="wrap" id="content"></main>
+
+<!-- 页脚：左右两段文字同样来自 data.json -->
+<footer>
+  <div class="wrap foot">
+    <span id="footLeft"></span>
+    <span id="footRight"></span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
