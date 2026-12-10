@@ -6,7 +6,6 @@
 
 <table>
 <tr>
-<td align="center"><img src="index/data/LiDengYue/assets/view_front.webp" width="240" alt="利戥玥"><br><sub>利戥玥 · 龙狼狐拟态</sub></td>
 <td align="center"><img src="index/data/FanLizi/assets/view_front.webp" width="240" alt="范栗子"><br><sub>范栗子 · 默认示例兽太</sub></td>
 </tr>
 </table>
