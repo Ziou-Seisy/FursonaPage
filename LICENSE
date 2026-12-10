@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Starly利凌辉星
+Copyright (c) 2026 利戥玥
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+注意：本许可证只覆盖代码（HTML / CSS / JS 及相关文档）。
+
+index/data/ 下的角色设定文案与 assets/ 下的立绘、图片不在 MIT 授权范围内，
+版权归原作者所有，详见 README 的「许可」一节。
