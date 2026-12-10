@@ -30,12 +30,9 @@
     ├── style.css           全部样式与响应式断点
     ├── script.js           读参数 → 取数据 → 渲染
     └── data/
-        ├── LiDengYue/
-        │   ├── data.json   该角色的全部文案、配色、图片文件名
-        │   └── assets/     透明底图（view_*.webp / detail_*.webp）
         └── FanLizi/
-            ├── data.json
-            └── assets/
+            ├── data.json   该角色的全部文案、配色、图片文件名
+            └── assets/     透明底图（view_*.webp / detail_*.webp）
 ```
 
 ## 本地预览
@@ -51,20 +48,19 @@ npx serve .
 然后访问：
 
 ```
-http://localhost:8000/index.html?name=LiDengYue
 http://localhost:8000/index.html?name=FanLizi
 ```
 
 部署到 GitHub Pages 时两种放法都行：
 
-- 仓库根目录作为站点根 → 访问 `/index/index.html?name=LiDengYue`
-- 只发布 `index/` 目录（Pages 的目录选择或用单独分支）→ 访问 `/index.html?name=LiDengYue`
+- 仓库根目录作为站点根 → 访问 `/index/index.html?name=FanLizi`
+- 只发布 `index/` 目录（Pages 的目录选择或用单独分支）→ 访问 `/index.html?name=FanLizi`
 
 两种方式都不需要任何构建步骤。
 
 ## 新增一个角色
 
-1. 复制 `index/data/LiDengYue`，目录改名为新角色 `<id>`（只用字母、数字、`-`、`_`，需与 `meta.id` 一致）。
+1. 复制 `index/data/FanLizi`，目录改名为新角色 `<id>`（只用字母、数字、`-`、`_`，需与 `meta.id` 一致）。
 2. 改写 `data.json`：`meta`、`info`、`sections`、`footer` 全部替换；`img` 只写文件名，路径由脚本拼成 `data/<id>/assets/<file>`。
 3. 把透明底图放进 `data/<id>/assets/`，文件名与 `img` 对应。
 4. 访问 `index.html?name=<id>`。
