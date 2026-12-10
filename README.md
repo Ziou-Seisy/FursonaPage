@@ -2,6 +2,8 @@
 
 一套纯静态的角色设定表页面，代码写一次，角色靠数据切换。
 
+部署：<https://ziou-seisy.github.io/FursonaPage/?name=FanLizi>
+
 打开 `index.html?name=<角色id>` 即可渲染对应角色，所有文案、配色、版式参数都来自 `index/data/<角色id>/data.json`，渲染器不做任何硬编码。
 
 <table>
