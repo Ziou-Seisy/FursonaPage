@@ -6,7 +6,7 @@
 
 
 
-![范例](index/data/FanLi/assets/view_front.webp)
+![范例](/data/FanLi/assets/view_front.webp)
 
 ## 特点
 
