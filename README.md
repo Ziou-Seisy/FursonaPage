@@ -37,7 +37,7 @@
     ├── style.css           全部样式与响应式断点
     ├── script.js           读参数 → 取数据 → 渲染
     └── data/
-        └── FanLi/
+        └── FanLizi/
             ├── data.json   该角色的全部文案、配色、图片文件名
             └── assets/     透明底图（view_*.webp / detail_*.webp）
 ```
@@ -59,16 +59,16 @@ npx serve .
 
 
 ```
-http://localhost:8000/index.html?name=FanLi
+http://localhost:8000/index.html?name=FanLizi
 ```
 
 部署到 GitHub Pages 时两种放法都行：
 
 
 
-* 仓库根目录作为站点根 → 访问 `/index/index.html?name=FanLi`
+* 仓库根目录作为站点根 → 访问 `/index/index.html?name=FanLizi`
 
-* 只发布 `index/` 目录（Pages 的目录选择或用单独分支）→ 访问 `/index.html?name=FanLi`
+* 只发布 `index/` 目录（Pages 的目录选择或用单独分支）→ 访问 `/index.html?name=FanLizi`
 
 两种方式都不需要任何构建步骤。
 
@@ -76,7 +76,7 @@ http://localhost:8000/index.html?name=FanLi
 
 
 
-1. 复制 `index/data/FanLi`，目录改名为新角色 `<id>`（只用字母、数字、`-`、`_`，需与 `meta.id` 一致）。
+1. 复制 `index/data/FanLizi`，目录改名为新角色 `<id>`（只用字母、数字、`-`、`_`，需与 `meta.id` 一致）。
 
 2. 改写 `data.json`：`meta`、`info`、`sections`、`footer` 全部替换；`img` 只写文件名，路径由脚本拼成 `data/<id>/assets/<file>`。
 
@@ -91,7 +91,7 @@ http://localhost:8000/index.html?name=FanLi
 ```
 {
   "meta": {          // 页面标题、页头、页脚小字
-    "id": "FanLi",
+    "id": "FanLizi",
     "name": "范例",
     "sheetTitle": "兽设设定表",
     "titleSep": " · ",
