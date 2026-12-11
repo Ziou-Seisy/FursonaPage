@@ -4,7 +4,7 @@
 
 打开 `index.html?name=<角色id>` 即可渲染对应角色，所有文案、配色、版式参数都来自 `index/data/<角色id>/data.json`，渲染器不做任何硬编码。
 
-
+范例：<https://ziou-seisy.github.io/FursonaPage/?name=Fanlizi>
 
 ![范例](data/FanLizi/assets/view_front.webp)
 
